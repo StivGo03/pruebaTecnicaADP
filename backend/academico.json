@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Academico",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Colección de endpoints para API Universidad",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear Usuario",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Carlos Pérez\",\n  \"tipo\": \"Profesor\",\n  \"contraseña\": \"12345\"\n}"
+        },
+        "url": {"raw": "http://localhost:3000/usuario/crear","protocol": "http","host": ["localhost"],"port": "3000","path": ["usuario","crear"]}
+      }
+    },
+    {
+      "name": "Login Profesor",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"contraseña\": \"12345\"\n}"
+        },
+        "url": {"raw": "http://localhost:3000/profesor/login","protocol": "http","host": ["localhost"],"port": "3000","path": ["profesor","login"]}
+      }
+    },
+    {
+      "name": "Login Estudiante",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"contraseña\": \"123\"\n}"
+        },
+        "url": {"raw": "http://localhost:3000/estudiante/login","protocol": "http","host": ["localhost"],"port": "3000","path": ["estudiante","login"]}
+      }
+    },
+    {
+      "name": "Asignar Materia",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Calculo\",\n  \"idProfesor\": 1,\n  \"creditos\": 4\n}"
+        },
+        "url": {"raw": "http://localhost:3000/profesor/asignar-materia","protocol": "http","host": ["localhost"],"port": "3000","path": ["profesor","asignar-materia"]}
+      }
+    },
+    {
+      "name": "Ver Estudiantes por Profesor",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw": "http://localhost:3000/profesor/estudiantes/1","protocol": "http","host": ["localhost"],"port": "3000","path": ["profesor","estudiantes","1"]}
+      }
+    },
+    {
+      "name": "Ver Materias",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw": "http://localhost:3000/estudiante/materias","protocol": "http","host": ["localhost"],"port": "3000","path": ["estudiante","materias"]}
+      }
+    },
+    {
+      "name": "Inscribir Materia",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idMateria\": 10,\n  \"idEstudiante\": 1\n}"
+        },
+        "url": {"raw": "http://localhost:3000/estudiante/inscribir","protocol": "http","host": ["localhost"],"port": "3000","path": ["estudiante","inscribir"]}
+      }
+    },
+    {
+      "name": "Ver Materias Inscritas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw": "http://localhost:3000/estudiante/inscritas/1","protocol": "http","host": ["localhost"],"port": "3000","path": ["estudiante","inscritas","1"]}
+      }
+    }
+  ]
+}
